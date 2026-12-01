@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe5">
+  <title>Nova OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-content">
+      <div class="boot-orb"></div>
+      <div class="boot-logo">NOVA<span>OS</span></div>
+      <div class="boot-caption">A little universe of your own</div>
+      <div class="boot-progress"><span></span></div>
+      <button id="skipBoot" class="text-button">Skip intro</button>
+    </div>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="desktop-shade"></div>
+    <header class="topbar">
+      <button class="brand-button" id="brandButton"><span class="brand-mark">✦</span> NOVA OS</button>
+      <div class="topbar-center" id="workspaceName">Personal</div>
+      <div class="topbar-right">
+        <span id="topDate"></span>
+        <span id="topClock"></span>
+        <button class="top-icon" id="notificationButton" title="Notifications">♧</button>
+        <button class="top-icon" id="controlButton" title="Control Center">☼</button>
+      </div>
+    </header>
+
+    <section class="desktop-widgets">
+      <article class="widget clock-widget">
+        <div class="eyebrow">YOUR LITTLE CORNER</div>
+        <div id="widgetClock" class="widget-time">12:00</div>
+        <div id="widgetDate" class="widget-date"></div>
+      </article>
+      <article class="widget welcome-widget">
+        <div class="widget-sparkle">✧</div>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2 id="welcomeName">Hello, there.</h2>
+        <p>Make today a little more beautiful.</p>
+        <button class="small-glass-button" data-app="notes">Open my notes ↗</button>
+      </article>
+      <article class="widget mini-calendar">
+        <div class="eyebrow">THIS MONTH</div>
+        <div id="calendarMini"></div>
+      </article>
+    </section>
+
+    <section id="desktopIcons" class="desktop-icons" aria-label="Desktop applications"></section>
+    <section id="windowLayer" class="window-layer"></section>
+
+    <div id="assistantOrb" class="assistant-orb" title="Ask Nova"><span>✧</span></div>
+    <div id="assistantPanel" class="assistant-panel hidden">
+      <div class="panel-heading"><div><strong>Nova</strong><small>Your friendly desktop companion</small></div><button class="close-button" data-close="assistantPanel">×</button></div>
+      <div class="assistant-message">Hello! I'm Nova. I can help you find apps, open your tools, or explain how this desktop works.</div>
+      <div class="assistant-suggestions">
+        <button data-assistant="Open my notes">Open Notes</button>
+        <button data-assistant="Show my apps">Show my apps</button>
+        <button data-assistant="Help">What can you do?</button>
+      </div>
+      <form id="assistantForm" class="assistant-form"><input id="assistantInput" placeholder="Ask Nova something..." autocomplete="off"><button>Send</button></form>
+    </div>
+
+    <div id="launcher" class="launcher hidden">
+      <div class="launcher-head"><div><div class="eyebrow">NOVA COLLECTION</div><h2>Applications</h2></div><button class="close-button" data-close="launcher">×</button></div>
+      <input id="launcherSearch" class="search-input" placeholder="Search applications...">
+      <div id="launcherApps" class="app-grid"></div>
+      <div class="launcher-footer"><button data-app="settings">⚙ Settings</button><button id="lockButton">♙ Lock screen</button></div>
+    </div>
+
+    <div id="controlPanel" class="side-panel hidden">
+      <div class="panel-heading"><div><strong>Control Center</strong><small>Make Nova feel like yours</small></div><button class="close-button" data-close="controlPanel">×</button></div>
+      <div class="control-row"><span>Appearance</span><button id="themeToggle" class="pill-button">Toggle dark mode</button></div>
+      <div class="control-row"><span>Accent</span><input id="accentPicker" type="color" value="#c5ad94"></div>
+      <div class="control-row"><span>Focus mode</span><button id="focusToggle" class="pill-button">Turn on</button></div>
+      <div class="control-row"><span>Sound effects</span><label class="switch"><input id="soundToggle" type="checkbox" checked><span></span></label></div>
+      <button class="wide-button" data-app="settings">Open all settings</button>
+    </div>
+
+    <div id="notificationPanel" class="side-panel notification-panel hidden">
+      <div class="panel-heading"><div><strong>Notifications</strong><small>Your recent Nova updates</small></div><button class="close-button" data-close="notificationPanel">×</button></div>
+      <div id="notificationList" class="notification-list"><p class="muted">You're all caught up.</p></div>
+      <button id="clearNotifications" class="wide-button">Clear notifications</button>
+    </div>
+
+    <nav id="dock" class="dock" aria-label="Application dock">
+      <button class="dock-launcher" id="launcherButton" title="Applications"><span>✦</span><small>Apps</small></button>
+      <div class="dock-divider"></div>
+      <div id="dockApps" class="dock-apps"></div>
+      <div class="dock-divider"></div>
+      <button class="dock-special" id="assistantDock" title="Nova assistant"><span>◉</span><small>Nova</small></button>
+      <button class="dock-special" id="workspaceButton" title="Workspaces"><span>▦</span><small>Spaces</small></button>
+    </nav>
+
+    <div id="workspaceMenu" class="workspace-menu hidden">
+      <div class="panel-heading"><strong>Workspaces</strong><button class="close-button" data-close="workspaceMenu">×</button></div>
+      <div id="workspaceList"></div>
+      <button id="addWorkspace" class="wide-button">＋ Add workspace</button>
+    </div>
+
+    <div id="lockScreen" class="lock-screen hidden">
+      <div class="lock-orb"></div>
+      <div class="eyebrow">NOVA OS</div>
+      <div id="lockClock" class="lock-time">12:00</div>
+      <div id="lockDate" class="lock-date"></div>
+      <div class="lock-profile"><div id="lockAvatar" class="avatar">N</div><strong id="lockName">Your profile</strong></div>
+      <button id="unlockButton" class="unlock-button">Return to desktop</button>
+    </div>
+  </main>
+  <input type="file" id="fileInput" multiple hidden>
+  <input type="file" id="wallpaperInput" accept="image/*" hidden>
+  <input type="file" id="backupInput" accept=".json,application/json" hidden>
+  <script src="script.js"></script>
+</body>
+</html>
